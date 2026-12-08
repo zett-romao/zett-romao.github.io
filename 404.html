@@ -7,11 +7,12 @@
 // O Kronos saiu de zett-romao.github.io/drg-sistema/ e foi para https://drgkronos.com.br (07/12/2026).
 // Mantém o caminho, a busca e o hash: /drg-sistema/ponto.html?x=1#y → https://drgkronos.com.br/ponto.html?x=1#y
 (function(){
+  if (!/^\/drg-sistema(\/|$)/.test(location.pathname)) { document.documentElement.className = 'outro'; return; }
   var p = location.pathname.replace(/^\/drg-sistema\/?/, '/');
   location.replace('https://drgkronos.com.br' + p + location.search + location.hash);
 })();
 </script>
-<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 20px;text-align:center;color:#1a3a6b}a{color:#1a3a6b;font-weight:600}</style>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 20px;text-align:center;color:#1a3a6b}a{color:#1a3a6b;font-weight:600}.outro body>*{display:none}.outro body::after{content:'Página não encontrada.';display:block}</style>
 </head><body>
 <h1>O Kronos mudou de endereço</h1>
 <p>O novo endereço é <a href="https://drgkronos.com.br">drgkronos.com.br</a>.</p>
