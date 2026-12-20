@@ -7,10 +7,13 @@
 // O Kronos saiu de zett-romao.github.io/drg-sistema/ e foi para https://drgkronos.com.br (07/12/2026).
 // Mantém o caminho, a busca e o hash: /drg-sistema/ponto.html?x=1#y → https://drgkronos.com.br/ponto.html?x=1#y
 // O Marketing saiu de zett-romao.github.io/drg-marketing/ e foi para https://drsystems.dev.br (Cloudflare Pages) — 20/12/2026.
+// O Rently está em https://rently.dev.br (Cloudflare); com o GitHub Pages dele desligado, o github.io/drg-rently/ perdeu o
+// redirecionamento automático e caía aqui ("Página não encontrada") — 20/12/2026.
 (function(){
   var MUDOU = [
     [/^\/drg-sistema(\/|$)/,   'https://drgkronos.com.br'],
-    [/^\/drg-marketing(\/|$)/, 'https://drsystems.dev.br']
+    [/^\/drg-marketing(\/|$)/, 'https://drsystems.dev.br'],
+    [/^\/drg-rently(\/|$)/,    'https://rently.dev.br']
   ];
   for (var i = 0; i < MUDOU.length; i++) {
     var re = MUDOU[i][0];
