@@ -6,10 +6,20 @@
 <script>
 // O Kronos saiu de zett-romao.github.io/drg-sistema/ e foi para https://drgkronos.com.br (07/12/2026).
 // Mantém o caminho, a busca e o hash: /drg-sistema/ponto.html?x=1#y → https://drgkronos.com.br/ponto.html?x=1#y
+// O Marketing saiu de zett-romao.github.io/drg-marketing/ e foi para https://drsystems.dev.br (Cloudflare Pages) — 20/12/2026.
 (function(){
-  if (!/^\/drg-sistema(\/|$)/.test(location.pathname)) { document.documentElement.className = 'outro'; return; }
-  var p = location.pathname.replace(/^\/drg-sistema\/?/, '/');
-  location.replace('https://drgkronos.com.br' + p + location.search + location.hash);
+  var MUDOU = [
+    [/^\/drg-sistema(\/|$)/,   'https://drgkronos.com.br'],
+    [/^\/drg-marketing(\/|$)/, 'https://drsystems.dev.br']
+  ];
+  for (var i = 0; i < MUDOU.length; i++) {
+    var re = MUDOU[i][0];
+    if (!re.test(location.pathname)) continue;
+    var p = location.pathname.replace(re, '/');
+    location.replace(MUDOU[i][1] + p + location.search + location.hash);
+    return;
+  }
+  document.documentElement.className = 'outro';
 })();
 </script>
 <style>body{font-family:system-ui,sans-serif;max-width:520px;margin:15vh auto;padding:0 20px;text-align:center;color:#1a3a6b}a{color:#1a3a6b;font-weight:600}.outro body>*{display:none}.outro body::after{content:'Página não encontrada.';display:block}</style>
